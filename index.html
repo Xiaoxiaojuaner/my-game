@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c17">
+  <meta name="description" content="从华语经典到 K-pop，随机抽取 10 张唱片，猜猜它们的发行年代。">
+  <title>BEYOND THE PLAYLIST: One Album, Many Stories</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/config.js"></script>
+  <script defer src="./assets/albums.js"></script>
+  <script defer src="./assets/session.js"></script>
+  <script defer src="./assets/game.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span>BEYOND THE PLAYLIST</span></a>
+      <nav aria-label="游戏导航">
+        <button class="plain" id="sound" type="button" aria-pressed="true">音效开</button>
+        <button class="plain" id="leaderboard">排行榜</button>
+        <a href="qr.html">分享二维码</a>
+      </nav>
+    </header>
+    <main id="screen">
+      <div class="hero">
+        <section class="intro">
+          <p class="kicker"><span aria-hidden="true">✦</span> 华语经典 × K-POP</p>
+          <h1>BEYOND THE<br>PLAYLIST<span>:</span></h1>
+          <p class="subtitle">One Album, Many Stories</p>
+          <p class="description">给每张唱片找到它的年代，重温那些熟悉的旋律。</p>
+          <form id="join">
+            <label for="nickname">你的昵称<span> · 联网参赛时将显示在总榜</span></label>
+            <div class="join-row">
+              <input id="nickname" name="nickname" maxlength="36" placeholder="例如：冬日唱片店" autocomplete="off" required>
+              <button class="primary" id="start" type="submit">开始游戏</button>
+            </div>
+            <p class="error" id="join-error" role="status" hidden></p>
+          </form>
+          <p class="rules">10 张随机唱片 · 答对 +10 分 · 不限时</p>
+        </section>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-photo"></div>
+          <span class="glint glint-one">✦</span>
+          <span class="glint glint-two">✧</span>
+          <span class="glint glint-three">✦</span>
+          <div class="flake-field" id="flakes"></div>
+        </div>
+      </div>
+    </main>
+    <footer><span>ONE ALBUM, MANY STORIES</span><span>1970–2026</span></footer>
+  </div>
+  <dialog id="ranking-dialog" aria-labelledby="ranking-title">
+    <div class="dialog-head"><h2 id="ranking-title">排行榜</h2><form method="dialog"><button class="outline">关闭</button></form></div>
+    <div id="ranking-content" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
